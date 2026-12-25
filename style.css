@@ -1,0 +1,966 @@
+
+/* =====================================
+   SNAKE ARCADE - MODERN RETRO WEBSITE
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #10120f;
+    --surface: #191d17;
+    --card: #1d231a;
+    --green: #b4f34c;
+    --text: #f4f4ed;
+    --muted: #92988c;
+    --border: #30382a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+    height: 78px;
+    padding: 0 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(16, 18, 15, 0.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #a7ac9f;
+    font-size: 13px;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.nav-play {
+    padding: 11px 19px;
+    border: 1px solid var(--green);
+    border-radius: 5px;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.25s;
+}
+
+.nav-play:hover {
+    background: var(--green);
+    color: #111;
+}
+
+.nav-play span {
+    margin-left: 8px;
+}
+
+/* =====================================
+   COMMON
+===================================== */
+
+.tag {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 16px 23px;
+    background: var(--green);
+    color: #111;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 900;
+    transition: 0.25s;
+}
+
+.primary-btn:hover {
+    background: #d0ff7d;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(180, 243, 76, 0.16);
+}
+
+.primary-btn span {
+    font-size: 18px;
+}
+
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 15px 22px;
+    border: 1px solid #41483b;
+    color: white;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: 0.25s;
+}
+
+.secondary-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+    min-height: 620px;
+    padding: 90px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 65px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    top: -200px;
+    left: -200px;
+    border-radius: 50%;
+    background: rgba(180, 243, 76, 0.035);
+    filter: blur(80px);
+}
+
+.hero-content {
+    max-width: 540px;
+    position: relative;
+    z-index: 2;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 9px;
+    box-shadow: 0 0 10px var(--green);
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -4px;
+    margin: 27px 0;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero-content > p {
+    max-width: 420px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 55px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.hero-stats strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    color: white;
+}
+
+.hero-stats span {
+    color: #777f70;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+/* =====================================
+   HERO GAME PREVIEW
+===================================== */
+
+.hero-visual {
+    width: 370px;
+    height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.visual-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(180, 243, 76, 0.12);
+    filter: blur(90px);
+    border-radius: 50%;
+}
+
+.game-device {
+    width: 300px;
+    height: 330px;
+    padding: 14px;
+    background: linear-gradient(145deg, #30382a, #171c14);
+    border: 1px solid #4b5740;
+    border-radius: 17px;
+    box-shadow: 0 30px 65px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 2;
+    transform: rotate(3deg);
+    transition: 0.4s;
+}
+
+.game-device:hover {
+    transform: rotate(0deg) translateY(-7px);
+}
+
+.device-top,
+.device-bottom {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: monospace;
+    font-size: 9px;
+    font-weight: bold;
+    color: #c1c9b5;
+}
+
+.device-status {
+    color: var(--green);
+}
+
+.preview-screen {
+    height: 250px;
+    background: #b8cba0;
+    border: 6px solid #0e130b;
+    position: relative;
+    overflow: hidden;
+    font-family: monospace;
+    color: #26351d;
+}
+
+.preview-score {
+    padding: 13px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+}
+
+.preview-score strong {
+    font-size: 13px;
+}
+
+.pixel-snake {
+    position: absolute;
+    top: 105px;
+    left: 45px;
+    display: flex;
+    align-items: center;
+}
+
+.pixel-snake span {
+    width: 23px;
+    height: 23px;
+    background: #202b19;
+    margin-right: 2px;
+}
+
+.pixel-snake .snake-head {
+    background: #eee7c9;
+    border: 2px solid #202b19;
+    width: 25px;
+    height: 25px;
+    position: relative;
+}
+
+.snake-head i {
+    width: 4px;
+    height: 4px;
+    position: absolute;
+    top: 5px;
+    right: 4px;
+    background: #111;
+}
+
+.snake-head i:last-child {
+    top: 14px;
+}
+
+.pixel-food {
+    width: 10px;
+    height: 10px;
+    background: #26351d;
+    position: absolute;
+    top: 150px;
+    right: 40px;
+}
+
+.preview-bottom {
+    position: absolute;
+    bottom: 13px;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.floating-label {
+    position: absolute;
+    z-index: 3;
+    padding: 12px 16px;
+    background: #242b20;
+    border: 1px solid #414b36;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+.floating-label span {
+    color: var(--green);
+    margin-right: 5px;
+}
+
+.label-top {
+    top: 35px;
+    right: -5px;
+}
+
+.label-bottom {
+    bottom: 30px;
+    left: -10px;
+}
+
+/* =====================================
+   GAME SECTION
+===================================== */
+
+.games-section {
+    padding: 100px 10%;
+    background: #171b15;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 17px 0 12px;
+    letter-spacing: -1.5px;
+}
+
+.section-heading h2 span {
+    color: var(--green);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.game-card {
+    background: var(--card);
+    border: 1px solid #333b2e;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #708e4c;
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.card-image {
+    height: 205px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.classic-image {
+    background: radial-gradient(circle, #35452a, #1b2418);
+}
+
+.image-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 7px 10px;
+    background: var(--green);
+    color: #111;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.mini-screen {
+    width: 170px;
+    height: 135px;
+    background: #b8cba0;
+    border: 8px solid #20291c;
+    border-radius: 5px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+.mini-snake {
+    display: flex;
+    position: absolute;
+    left: 24px;
+    top: 57px;
+}
+
+.mini-snake span {
+    width: 18px;
+    height: 18px;
+    background: #1d2918;
+    margin-right: 2px;
+}
+
+.mini-food {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 10px;
+    height: 10px;
+    background: #26351d;
+}
+
+/* Challenge artwork */
+
+.challenge-image {
+    background: radial-gradient(circle, #45351b, #211d16);
+}
+
+.challenge-symbol {
+    font-size: 95px;
+    color: #e9b34e;
+    text-shadow: 0 0 35px rgba(233,179,78,.4);
+}
+
+.challenge-lines {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 1px solid rgba(233,179,78,.25);
+    transform: rotate(45deg);
+}
+
+.challenge-lines::before,
+.challenge-lines::after {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(233,179,78,.2);
+}
+
+.challenge-lines::after {
+    inset: 30px;
+}
+
+/* Endless artwork */
+
+.endless-image {
+    background: radial-gradient(circle, #233c3d, #172322);
+}
+
+.endless-symbol {
+    font-size: 120px;
+    color: #6ddbd1;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 35px rgba(109,219,209,.35);
+}
+
+.endless-circle {
+    position: absolute;
+    width: 165px;
+    height: 165px;
+    border: 1px solid rgba(109,219,209,.3);
+    border-radius: 50%;
+}
+
+.coming-soon {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 3;
+    padding: 7px 10px;
+    background: #303b35;
+    color: #c2d0c2;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.game-number {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.card-content h3 {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.card-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 70px;
+}
+
+.game-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.game-btn:hover {
+    gap: 21px;
+}
+
+.game-btn span {
+    font-size: 18px;
+}
+
+.disabled-btn {
+    color: #727c6b;
+    cursor: not-allowed;
+}
+
+.disabled-btn:hover {
+    gap: 14px;
+}
+
+/* =====================================
+   HOW TO PLAY
+===================================== */
+
+.how-section {
+    padding: 100px 10%;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.step-card {
+    background: #191e16;
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 9px;
+    position: relative;
+    transition: .3s;
+}
+
+.step-card:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+}
+
+.step-number {
+    position: absolute;
+    top: 20px;
+    right: 23px;
+    color: #4c5941;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.step-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 9px;
+    background: rgba(180,243,76,.1);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.step-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   ABOUT
+===================================== */
+
+.about-section {
+    padding: 90px 10%;
+    background: #171b15;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    overflow: hidden;
+}
+
+.about-content {
+    max-width: 550px;
+}
+
+.about-content h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    margin: 20px 0;
+    letter-spacing: -2px;
+}
+
+.about-content h2 span {
+    color: var(--green);
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.about-decoration {
+    width: 240px;
+    height: 240px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    transform: rotate(-12deg);
+    flex-shrink: 0;
+}
+
+.decoration-square {
+    background: var(--green);
+    border-radius: 8px;
+    opacity: .8;
+}
+
+.square-one {
+    opacity: .2;
+}
+
+.square-two {
+    opacity: .8;
+}
+
+.square-three {
+    opacity: .5;
+}
+
+.square-four {
+    opacity: .15;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    padding: 35px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.copyright {
+    color: #6f7868;
+    font-size: 11px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .hero {
+        padding: 75px 6%;
+        gap: 25px;
+    }
+
+    .games-section,
+    .how-section,
+    .about-section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .game-grid {
+        gap: 15px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 70px;
+    }
+
+    .hero-content > p {
+        margin: 0 auto;
+    }
+
+    .hero-buttons,
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        margin-top: 25px;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin: auto;
+    }
+
+    .card-content p {
+        min-height: auto;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-decoration {
+        width: 180px;
+        height: 180px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .navbar {
+        height: 68px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .nav-play {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 65px 6%;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .hero-content > p {
+        font-size: 13px;
+    }
+
+    .hero-stats {
+        gap: 20px;
+    }
+
+    .hero-stats strong {
+        font-size: 18px;
+    }
+
+    .hero-stats span {
+        font-size: 8px;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .game-device {
+        width: 270px;
+    }
+
+    .label-top {
+        right: 0;
+    }
+
+    .label-bottom {
+        left: 0;
+    }
+
+    .games-section,
+    .how-section {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}

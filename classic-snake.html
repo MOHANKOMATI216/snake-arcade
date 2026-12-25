@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Snake | Snake Arcade</title>
+    <link rel="stylesheet" href="classic-snake.css">
+</head>
+<body>
+
+    <header class="game-navbar">
+        <a href="index.html" class="logo">SNAKE<span>ARCADE.</span></a>
+        <a href="index.html" class="back-btn">← BACK TO HOME</a>
+    </header>
+
+    <main class="game-layout">
+
+        <div class="game-heading">
+            <span>THE ORIGINAL EXPERIENCE</span>
+            <h1>CLASSIC <span>SNAKE</span></h1>
+            <p>Eat. Grow. Survive.</p>
+        </div>
+
+        <section class="game-container">
+
+            <div class="scoreboard">
+                <div>
+                    <small>SCORE</small>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div>
+                    <small>BEST</small>
+                    <strong id="best">0</strong>
+                </div>
+
+                <div>
+                    <small>BONUS TIMER</small>
+                    <strong id="bonusTimer">--</strong>
+                </div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+                <div class="overlay" id="overlay">
+                    <h2 id="overlayTitle">READY?</h2>
+                    <p id="overlayText">Get ready to play Classic Snake.</p>
+                    <button id="startBtn">START GAME</button>
+                </div>
+            </div>
+
+            <div class="game-actions">
+                <button id="pauseBtn">PAUSE</button>
+                <button id="restartBtn">RESTART</button>
+            </div>
+
+            <button id="homeBtn" class="home-button">
+                ← BACK TO HOME
+            </button>
+
+            <div class="mobile-controls">
+                <button data-dir="up">▲</button>
+                <div>
+                    <button data-dir="left">◀</button>
+                    <button data-dir="down">▼</button>
+                    <button data-dir="right">▶</button>
+                </div>
+            </div>
+
+            <p class="instructions">
+                Use ARROW KEYS or WASD to move.
+                <br>
+                Eat 5 normal foods to unlock bonus fruit!
+            </p>
+
+        </section>
+
+        <footer class="game-footer">
+            <p>SNAKE ARCADE © 2026</p>
+        </footer>
+
+    </main>
+
+    <script src="classic-snake.js"></script>
+</body>
+</html>

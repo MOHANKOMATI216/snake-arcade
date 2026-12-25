@@ -1,0 +1,453 @@
+
+/* ========================================
+   CLASSIC SNAKE - WOODEN ARCADE THEME
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7f8f5;
+    color: #18211b;
+    font-family: Inter, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.game-navbar {
+    min-height: 72px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid #e9ece7;
+}
+
+.logo {
+    color: #18211b;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -0.7px;
+}
+
+.logo span {
+    color: #5a9e38;
+}
+
+.back-btn {
+    color: #5a853e;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: color .2s;
+}
+
+.back-btn:hover {
+    color: #18211b;
+}
+
+/* ========================================
+   GAME LAYOUT
+======================================== */
+
+.game-layout {
+    padding: 38px 15px 28px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.game-heading {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.game-heading > span {
+    color: #69984e;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.game-heading h1 {
+    font-size: 34px;
+    margin: 10px 0 7px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.game-heading h1 span {
+    color: #639b42;
+}
+
+.game-heading p {
+    color: #778075;
+    font-size: 14px;
+}
+
+/* ========================================
+   GAME CONTAINER
+======================================== */
+
+.game-container {
+    width: 100%;
+    max-width: 470px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e7ebe4;
+    border-radius: 20px;
+    box-shadow: 0 16px 45px rgba(30, 48, 25, .08);
+}
+
+/* ========================================
+   SCOREBOARD
+======================================== */
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.scoreboard div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 13px;
+    background: #f6f8f3;
+    border: 1px solid #edf0e9;
+    border-radius: 12px;
+}
+
+.scoreboard small {
+    color: #899184;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.scoreboard strong {
+    font-size: 23px;
+    color: #263a25;
+    line-height: 1.1;
+}
+
+#bonusTimer {
+    color: #d88932;
+}
+
+/* ========================================
+   WOODEN ARCADE FRAME
+======================================== */
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d5a16a 0%,
+            #a96b39 25%,
+            #c58a50 50%,
+            #92572e 75%,
+            #bd8048 100%
+        );
+
+    border: 6px solid #68401f;
+    border-radius: 14px;
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 221, 170, .55),
+        inset 0 0 0 5px rgba(80, 43, 19, .35),
+        0 5px 0 #58351c,
+        0 12px 24px rgba(50, 30, 15, .16);
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ========================================
+   GAME OVER / START OVERLAY
+======================================== */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(255, 255, 255, .92);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    text-align: center;
+    padding: 20px;
+
+    backdrop-filter: blur(3px);
+}
+
+.overlay h2 {
+    color: #243b25;
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 900;
+}
+
+.overlay p {
+    color: #737d70;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.overlay button,
+.game-actions button {
+    background: #639b42;
+    color: #fff;
+    border: none;
+
+    padding: 13px 22px;
+
+    font-weight: 800;
+    font-size: 12px;
+
+    border-radius: 9px;
+    cursor: pointer;
+
+    transition: transform .2s, background .2s;
+}
+
+.overlay button:hover,
+.game-actions button:hover {
+    background: #4f8332;
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   GAME ACTION BUTTONS
+======================================== */
+
+.game-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.game-actions button {
+    flex: 1;
+}
+
+.game-actions button:last-child {
+    background: #fff;
+    border: 1px solid #d9e1d4;
+    color: #52634b;
+}
+
+.game-actions button:last-child:hover {
+    background: #f2f6ef;
+    color: #263b24;
+}
+
+/* ========================================
+   HOME BUTTON
+======================================== */
+
+.home-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 18px;
+
+    background: transparent;
+    color: #66765f;
+
+    border: 1px solid #e3e9df;
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.home-button:hover {
+    background: #f5f8f2;
+    color: #2d4828;
+}
+
+/* ========================================
+   MOBILE DIRECTION CONTROLS
+======================================== */
+
+.mobile-controls {
+    display: none;
+    margin-top: 20px;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.mobile-controls div {
+    display: flex;
+    gap: 8px;
+}
+
+.mobile-controls button {
+    width: 54px;
+    height: 46px;
+
+    background: #f2f6ee;
+    color: #456a35;
+
+    border: 1px solid #dce7d5;
+    border-radius: 11px;
+
+    font-size: 19px;
+    font-weight: 800;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition: .15s;
+}
+
+.mobile-controls button:active {
+    background: #639b42;
+    color: #fff;
+}
+
+/* ========================================
+   INSTRUCTIONS
+======================================== */
+
+.instructions {
+    text-align: center;
+    color: #929a8e;
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    margin-top: 17px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.game-footer {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.game-footer p {
+    color: #a0a89a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 8px;
+}
+
+/* ========================================
+   TABLET AND MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .game-navbar {
+        padding: 0 5%;
+        min-height: 64px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .back-btn {
+        font-size: 10px;
+    }
+
+    .game-layout {
+        padding: 28px 12px;
+    }
+
+    .game-heading h1 {
+        font-size: 28px;
+    }
+
+    .game-container {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .scoreboard {
+        gap: 6px;
+    }
+
+    .scoreboard div {
+        padding: 9px 8px;
+    }
+
+    .scoreboard small {
+        font-size: 8px;
+        letter-spacing: .8px;
+    }
+
+    .scoreboard strong {
+        font-size: 20px;
+    }
+
+    .canvas-wrapper {
+        border-width: 5px;
+        border-radius: 12px;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .instructions {
+        font-size: 10px;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 350px) {
+
+    .scoreboard strong {
+        font-size: 17px;
+    }
+
+    .scoreboard small {
+        font-size: 7px;
+    }
+
+    .game-heading h1 {
+        font-size: 24px;
+    }
+
+    .game-container {
+        padding: 9px;
+    }
+}
